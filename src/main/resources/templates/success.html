@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录成功</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .message {
+            text-align: center;
+            color: #4CAF50;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+        .supplier-form {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .supplier-form h3 {
+            color: #555;
+            margin-top: 0;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+        .form-row {
+            display: flex;
+            margin-bottom: 15px;
+        }
+        .form-group {
+            flex: 1;
+            margin-right: 20px;
+        }
+        .form-group:last-child {
+            margin-right: 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #666;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: #f9f9f9;
+        }
+        .no-data {
+            text-align: center;
+            color: #999;
+            padding: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>登录成功</h2>
+        <div class="message" th:text="${message}"></div>
+        
+        <div th:each="supplier : ${suppliers}" class="supplier-form">
+            <h3>供应商信息</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>供应商编码</label>
+                    <input type="text" th:value="${supplier.scode}" readonly>
+                </div>
+                <div class="form-group">
+                    <label>供应商名称</label>
+                    <input type="text" th:value="${supplier.name}" readonly>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>联系人</label>
+                    <input type="text" th:value="${supplier.contactPerson}" readonly>
+                </div>
+                <div class="form-group">
+                    <label>联系电话</label>
+                    <input type="text" th:value="${supplier.phone}" readonly>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>电子邮箱</label>
+                    <input type="text" th:value="${supplier.email}" readonly>
+                </div>
+                <div class="form-group">
+                    <label>地址</label>
+                    <input type="text" th:value="${supplier.address}" readonly>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>创建时间</label>
+                    <input type="text" th:value="${supplier.createdAt}" readonly>
+                </div>
+                <div class="form-group">
+                    <label>更新时间</label>
+                    <input type="text" th:value="${supplier.updatedAt}" readonly>
+                </div>
+            </div>
+        </div>
+        
+        <div th:if="${suppliers == null or suppliers.empty}" class="no-data">
+            暂无供应商数据
+        </div>
+    </div>
+</body>
+</html>
